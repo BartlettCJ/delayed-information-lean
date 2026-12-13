@@ -1,0 +1,428 @@
+Delayed information and the cost of clearing memory
+Offline Lean verification, 13 December 2026
+
+Operating system: Windows
+Toolchain: leanprover/lean4:v4.19.0 (Lean 4.19.0, commit 6caaee842e94, Release)
+Mathlib revision: c44e0c8ee63ca166450922a373c7409c5d26b00b
+Project modules: 190 of 190 built from source; warnings treated as errors.
+
+From the project directory, compile the roots in lakefile.toml in order with the
+object output directory followed by the pinned dependency libraries in LEAN_PATH:
+  lean -j1 -DwarningAsError=true -o ../objects/<module>.olean <module>.lean
+
+The axiom audit imports the rebuilt modules and runs the #print axioms commands
+for the declarations below with lean -j1 -DwarningAsError=true.
+
+SHA-256 of the 190 project sources in build order
+
+fa7856b9bf1b2f643ca956ecef669121c233debb4a6a72abe1b02d1f0c3383b0  Info.lean
+fa22fba2ee7e6fbcc496796440b783efb6ad4b7f82686b227ee15796e74788b7  Boundary.lean
+a9874ab3ebd0037d2aa036b4c822d77917a5350cec3e494afca77936d24b9818  Rows.lean
+2f96105c853c4c13835414939ab660a7cac569c531ae573860641f1fe5712611  Product.lean
+3393cd217027c767d7c2140b6b1201c95fb8dcc18c2aa93383e26b9dc09d4e3e  Region.lean
+e25a0a890e0bcb4b0cf69544d0bc82521d3e93766d990c31b6f11cbe3b707796  Frontier.lean
+7f727338c0e1e945c0c5b5f44952ac6396d9dc68550736d0478092979e21e1f1  Independent.lean
+a0d5682552990b8fe315cdab43cdcf2e01c9d487faa4be40cc14d74a6dfe750d  Sparsify.lean
+655dc17e88c732e5c2e93f56fc43da9009a0927a08114d0a1688ae4348604297  Moments.lean
+f991518fa2034b8e23a8485ad4636252f9230bcaa91d36a0c4431b08fadb74c1  Recode.lean
+c405b4b2b0b8154c76502314d1d4d29931f1877e9df78a8bad72ff3572f1b0c2  DelayedInformation.lean
+93105de5ebca7e02e674736a1caa013a5cad0a9e6157953fe2d0b7d16a6e5711  Extremes.lean
+193fe2158ee63bc4e6100e46fafe2e81b596b19ce2d56985b6bafcfa66f793f7  Examples.lean
+0cb0008004d164a6830e6e4464a29ae0ab5da98560bc56408b482abc17b688c1  Attainment.lean
+3a87c737358d42bbdd79911d82338972dd7b32b85d1af074b2a2876f209508e6  Condition.lean
+97b2d8b1772afba96d0f81dd96fd64ac71ea9f074049ae5f33d63187604aeb6e  AggregationBridge.lean
+082cbeaee0022c7f6ef8eb7b75cd0698d1ad71a141985e4d53d35fed01e255d9  Cover.lean
+a31f35922a2371faa2bca91af165735ff16da6f2c94e7265b3b06b0278f4c533  Slices.lean
+24ae3770cafd75f307c315f7eed7de3b285af5b6ad7e059ba5a5f58df0f4080f  RowBlocks.lean
+3fca6646388cbd768206f642b598c9b31be30e3bec69446fd27ad04e5da5d28a  Budget.lean
+04f88ecba013164d9b5a0993f5672a4c6fc4d3e962faa71ccc3f731f70e5ba97  UpperEndpoint.lean
+42c8d5c6da3d578db2e5f842e555103bf75a50534dd68a1cf3737f5a37e0a40d  LowerReduction.lean
+325dfd5395c31cfdff8fa4366fcc2686c2fa7b7040f5c3ab9254cc2fd5a5d2e6  Divergence.lean
+ae5bba3ec9e37d299ccdad23722ba7086668df5a0f838160d08a3323e93f343f  GraphBound.lean
+1c88784f757aea02b4e4a3aa5de9f3be2186f28d666afe7033ded7cca53f2b3e  LocalContraction.lean
+3c2eb1e1171a397bc868574708047bfc6a06d07260eadf1ee6fc871cd70c4dbc  Refinement.lean
+3cd3cf058089c80498c3d25c57d401122656672b667ecc65eecfa0281719247d  Tensor.lean
+53b07aafda1d0e7d1047dce7d17964a7855eecc533e04b6395c252b0edd1c7f4  BlockCoordinates.lean
+f31cbc157a6c11436a6953ccc3dca68fc88131caee3a895ab8b04b96b09babb3  Endpoints.lean
+cc0be0ab3d4cea47e214fb9b9ad36a669e0e3fdb1d3f6e6c97714d8c416bb30c  Pack.lean
+c0f2bc4d3761e21ca88f5b60b2001f8ae05670263ff519131739d698899c8e9f  TailBounds.lean
+4d4323447f34329f516d0ca6eb31f0fe864903641d74091296d8b61cd205c2ec  MomentsIID.lean
+59a17077145a65b5c7ee91c3d7fdeba14495c26b78e2e1d95aaa19bc0c495432  Fluctuation.lean
+5d9d4b30845ddb85b77efc64001cfd163b30cf4a332b97fb9d66907e851178c5  Spectrum.lean
+9938a70ea72fd9091dca410ab38ce1fb5425bb5b05c170d3c8835a69a95bc0d1  AllocationBounds.lean
+77aff25b6e9c4a362d0e5f61b2cde09f1101f683dd1757785ff03dc6677a7c89  Tilt.lean
+a90e81264798a9431f3f05188845f01790ff08dc1b10f8447d40c0ccfda46163  Coding.lean
+89c2beed20581a4d8ec77c26c7449f03fe7e271e215b6bab58590bd4fe78d972  Growth.lean
+bd6674281d8f2fbd9c23882238b746516dbc8ad271abf198ae031743428fa08f  Savings.lean
+53403fefe44cdefdbf347b58f3f58b517d3ef99b84a0fc92776408e2f4edc57c  Orders.lean
+11336e9c29040f82468800c803b0ffeaf94822258abe01e7f4be8a65a2c39534  Splitting.lean
+08e8995b2b744621874a617e8e38ba24c52a2a4b3aa462c76a7f16cfa022fa23  Exterior.lean
+4a9f237117ca6a42b1a8138464f3af7a3a8f208717b178b665971446dad59553  Depth.lean
+c1e6836116c39876bbe7b0ff79d517975dc4d7bfc51e7a24669fd1594202dd4e  Linear.lean
+5d89c51da2e2baa1de5b15a90f4f99274b7ffa79d45329de663c324d20641c67  Operational.lean
+2672f492bec26098b4d008da496c954f65fd07aba19129ab1b09ff44da6fd7eb  Ledger.lean
+04a3b60f78325df1ab9657da295cbeb9731afd328245770275213a2bdef594cf  Tariff.lean
+6809790c6eb51706e9dce273d49001c372efb92d3ec2d67441e8a7625fdbcd7c  Programs.lean
+d21195a828b4cf28687a29b273b04c4623f248397c0edbcca19c03a975c87060  Calendar.lean
+d918403e539e4f261daf4267cf6ce109385ace1d4726e94413f9b295dd485985  Prices.lean
+d0edfa9ab1c45dfc9e260b1fa3e2532d2b462b0cf7e091164b296090a265ac06  Collision.lean
+f0c377ae8a4fcd0e4b876ef338753fc22918c882662c01fc791368048f0c5981  Light.lean
+07b47acaba9669ad585a8ad7cec6c1c2b6c64ca89cbdf47f9f83ee0b39e51403  ResidualBins.lean
+cbf11ba2abc74d60ef1b0198e5a236c84a6a4967bc70bd2e3f04684e6476a25a  HeavyAtoms.lean
+6f5251e8a51f2117ded58cb66b306a2823798b2b61dab0faf5d52d86396bb685  TerminalBound.lean
+c501a1cf4da231ac6924737ac255d3128710fe86316b1cfc4f88f2f4ebd60d6f  TerminalPath.lean
+ceb232bd10fd2f006f7e99215457e84dee670da96844866fa3b13253513df017  TerminalOpt.lean
+1ecc093726b35d3eb2969dd51a6ec405d28bd9462ce98180f5d427e10e0788c2  Uniform.lean
+1277bbf9eadb6f1a49dc0b55f0638b816d7c71333503ed2e60ed9d0c9296fa3d  Translations.lean
+34c862f074d027ce8ea68ebbce00dac7fadc6e8920e60127fe6f6b038f6e0e5a  Fractional.lean
+54033bfb836e17dc7150d127a7148b9607505615e6b8a39410dd9cf2099e69da  SelectTail.lean
+df50c91562a9722690c5979584ecb92ff989686adc7aef5dcdb3c77f9898268b  ClockBoxes.lean
+061f734b62c1db470b38d0112b06567caf68f0456949842d54c1badeb85ec45d  ClockLaw.lean
+98f7c7fce3b849929449e90718ad5eb6f27062477dfa6f683a5a92575c2a9fd1  FiniteEvents.lean
+a1caa51f904812be9c62e48f377d3d9a41a4cc1885a6faddd0379b372be38074  Ranks.lean
+2fa54cfea0f1ea6b6537cefd4afcd3e4810d0c581463ce8a36816dd6c015bbb2  Simulation.lean
+8c3f90a764ff8d59610ffde9f6b821b96933ee25a87188ef871a392a9e90e5f2  LogIndex.lean
+db609333c028674934f0bbec8fbfeba662c220b32a5247a48bb1c31231f37391  Design.lean
+5eb675595657138ac73d8f0a1e0ef76d2e36374b3df9e88f670bb9550f210a8b  Dispersion.lean
+220e72e1fcb88a11492dbbf272ec6b5745ca8a19c4ffd627629c23ed22509695  Quotient.lean
+d2e5a4b6a8f706b743fc9f2fd8016435597bd0792b5e5b2d70cf2d7fce5c7483  IndexBounds.lean
+3e84c231f82de02f7e4e72cc9e6d4fd5132beac239488f4d6e9ddb8e2b55c19c  IndexLemma.lean
+a4cacaf788f3caaebd5e70a865d16fcdb42e7219bf0334c13c575ab08ec982e1  FixDesign.lean
+c7c16f208ad7dc4712518914f52621c23263d7512ffd4da73996f801d94f3ab4  LocalCode.lean
+78784889a7154e8d5f725c9c45fcf67b66abae569ef87eb77694e394de9ee978  ChannelBlock.lean
+6692b0d6aa6e4cce55979e1c749ae16fbd2384481392506071407b4a6b226d04  KernelPoint.lean
+66632c874b601cc9fd880951cce7ec3645cc8d282d4f6f11ed042b410072a5b5  TwoPoints.lean
+74d69701a87caf07956bd9e463de9638482429500abe23611908bef30c9d91d1  Concatenate.lean
+6fa4db30fb3c24014787103489185c238250da88124e4a3198a0f26694792fa7  Sharing.lean
+029957ad1fbb0b7fc93e3860c4ef4cb9ac9b2c97eba1a56f34171dc0c873b2a6  CoordinateKernel.lean
+9b9ef6141050c52fbba097f162aa357482e2d8dd13404e269276d465199a1025  Position.lean
+029294d537fdebd952874beaaad3ed53dca1e1120ed65a1034cb0716566b090e  Converse.lean
+6e4bc6332ddb0505ce339a18b1cc817c7f20ca3e8ad6c9c61901cd2d1064368d  OperationalInterval.lean
+cc1826977ec7afca81a9e682b2877149c4138976d316a78c41d97aed28d9a07e  PrivateNoise.lean
+2f2176af3a14534c197ef9e64829ded7ff9e67768ac4e0c97bd0bed687d88bca  HiddenCode.lean
+7774d26dcfe673e8263aaf20d074cf78fa33a5198c9cdb02dd14364330c9f66b  HiddenSharing.lean
+4d7caf237c0b5561a3834869e9da1a3b6476bcc1ad02aaab24ee12d2635b45ba  Prediction.lean
+ce1d20b11a0d3850c6f25bc4867da081123bb36490c5bb78b13d81c38bfd4372  NoisyChannel.lean
+d986135dddfefb27450152386edf522ec45a15fa26d56c7eab6ebe916d4989f7  SteinSum.lean
+733f4442c526ea83046f07920d01581f667e0041719136418cd2867861f1c9cd  SteinJet.lean
+99a6944ba13d189ac101b66094a85a2a5d1817ba1dc8317436b7225d5b1eb248  ExpTaylor.lean
+727fdd90b7fbecfbc75a15f45eaafc3bdbb3857b3b6d68b2780607a6079ee4d9  Mills.lean
+64ad05bac2bc14fe3b2ae3a2a7a67c44790ee0bd8ddefe1925f3f18c53f97c6e  MillsTaylor.lean
+b6a886d83216f010447c083a35138e194679fc05570046d837a4bba325e521ac  GaussianJet.lean
+4f63ee93beb310a83450ce5c53a012ed7cfb5110f4e0c00f50b11f26fb9ac60f  CentredSharp.lean
+12397315d495c7da7a3f4ceae431360636f4ed05a44b968674265c486458a275  Shifted.lean
+80859188955c648ecb111c72a155c9f313f211fc8973d01c6ceea5f71d5bad6e  HalfChoice.lean
+256ae6c4efb4e388fef8a7b2627ac4dc3c03f2b046938969b9e9355d4a75b814  ExponentialWindow.lean
+0891c5024ade14b29005531b06bb53fc6d4a266538812624fa18c0057b799ff1  CriticalProfile.lean
+3bafc1cd836f47f56e848775e5e08124013ebc98083ecf4cb3ef8dc8b667d241  CriticalBins.lean
+799ff708abd3db503bcf60975b0219531ca1611a2bfe8e84bfb4e7a6fbdc5c56  CriticalSingle.lean
+610a0363f549de6d3540171d1feb7614bec6c05797d677c14a1b888ad0c9f6d5  ProductLaw.lean
+5842014f4eff28839310e4f6dff437dba0d2ed81031ff6ba9c5ccc4d247a8e87  CriticalSplit.lean
+8f442821b085bf52a57ffd8deab5bd383a7451a55f72105d280bd3cedbc6478e  BitTerminal.lean
+16b115aedff063a411017b79640c574814a0c704def79b2abc0274a624a299df  SharpCosts.lean
+39a32c9b04f83313a30b16fa91ca66fa2c5ac5cba4e2f8b6eaf07e58e98f55c9  InformationTail.lean
+babfc5ccf3d656b442a3766bbdf0d0c1fb47a99206ae47a73f159460eb4abb39  HashTable.lean
+dc3888ecb2676c8cdc42c32ce4eff98c922d85a66ea6bbd86262ed595499d729  HashPrefix.lean
+cc017343521799ca6faab886e0f0fcd487ddc08ca232a95138dd7d190a4c88cf  FixedSeeds.lean
+11c7f017ad8571c630c2cfe2ea6d8d1c0bdfaa3ff959cda12e8ef018ad55a650  CutExcess.lean
+1c820eb7b48fe81b66b6528fc55582e2b07c8a210cc7bbcfdc1b13026832332d  PrefixBounds.lean
+7daff6e7455eb1ddc99ff02e3514b5d6be79e8af85d02a9f4e9005846fe31823  ResidualLaw.lean
+22f0e5387fd692ccacfe88fe7bd32277e6d290b00cf31941803211a0768cfc56  ResidualIID.lean
+e34bf77de4b5d9a8896aaf81450be73ebdd0bf7064b0140328c2e71de7ad74fb  Nested.lean
+0a3d32193e294d14589780f3b3fc74e2507e707cf3d9631e6921c7d10069b8e6  DesignLift.lean
+fc413e78a2bcce3d676ba2604724747a3e40b7132391e02863dfaa3a45668569  KernelDesign.lean
+75d78aaac60948b90239cc75a0ec96e559e99b114baf008be9706fa8cf474bc0  JobPath.lean
+285483835052b7a23082847437e83d15306a5c9c1bc13ca78990d3209c1bee7a  EventLoss.lean
+1b8491fab03ffa297cd3b0e789dfa159835d924e46121063374777f0166138a2  Deficits.lean
+d86eba5750ccea6d8250c9452820d5dff09ac274ff1d2dc52134b11071dea468  FixedMachine.lean
+a3c78e42375203e6fc55fe63770398624cbbb2dbac0f70dfbd00d37bf30b5621  ProductLoss.lean
+ef36efaacd5326ee2686e51b2cc54cdb070a46aa15f157387141f063bb1774da  Bank.lean
+fc87c3926f9da75618e367f34a05aeb8e6a16cc79ce6c3fb9bea73e43486d910  ScaleWindow.lean
+f54c78c11591c48bcc20db99195c39155208ed718336e88bfeb98bba3489461d  CalendarUpper.lean
+80e81b5978a333d0efb6a074eab7ee6ccbeb9f7c05ccc7f4ab715bdee7e15b67  Panels.lean
+a71989d665c3984c24a104f5e78ae067ef0b02f7bf1cea4633c39051a17f1d4d  FreshInputs.lean
+63f5e729002aa88cf6c5f1c16d74f25b8f9fc66d5944a5829b1fc0f935a89fd9  JobClock.lean
+51b6ef05324ddef8fc6bf278569741bd7f871f37ff2f4cb7445155fc8b3bc52f  Live.lean
+2ec5fe5459c1602e62f65d2a86aca18f27bedea54bff06fb664f3c763d475a1f  Expired.lean
+2856e79a152f29b7e68f0698c73c7f47d774935011faf1577671417d37bfb438  Clearing.lean
+9f232fe2eff5e18c7e4ea2ebd77cab1e3578d300f0f572098a40d36839128a67  Storage.lean
+c864fb29e0cbb4c9f8c3b070391b13c105acf7db77249a99475a0c929db3f3ab  Auxiliary.lean
+97a5c05338b3e16fdd034b08d2916975d4bc16d32f96836c163ca00871bda13a  Letter.lean
+d423bfd5fc7a2477558c1f1af595e6b304f2a42d19e382d9de5079fd444d94fa  Ambient.lean
+e638b2271849e4081f04749f98083fabe21722fc06cd5cadb216da3efc1bd274  Extraction.lean
+55228b90d015d65f37b8e64fad5868cc24a073b2423cfa016778c606cf256a14  LowerCost.lean
+65b71151caec703883d1eb6ef84c8eae6b0c6f7094484e27a9dbe46b42eaea6d  Portions.lean
+5555a2a90e169a0ac29d53763420412681f6ef9e41410972eb72f04044de20ba  Windows.lean
+a2451a8c0eb56dfde8aa2931224b8b5b4836a9f6f53054da29e5085e2dc4199b  SplitCost.lean
+9f8d897ac95db17512d3995e9ecd1656d94ca52eca70360f5155371363024eab  BaseScale.lean
+f6fa307c59dce856debf8e42b5428d6205746a92eaa072168fbf7e2309b63ebf  RealPlans.lean
+93965f6bf5d27fe10255a7cd9ab3db9884411f5476571653b1f92fcae84805e7  Projection.lean
+8c851a024cc0e82a901ff23a649d4d68360cea500c918a04a58e2c96edb49af8  CalendarLower.lean
+471f75acefe9818ea29cbefc06942f96ec72204e2c92966b11ecb38698eaeba1  FiniteCosts.lean
+2bf4e9cbb924120f6324283ab2610c95bd7394fdf06df0e3c4e92ca8f0a2d012  Market.lean
+11e5b064bfe244f390ab9ab8988fe1cab51d2713a763af0a905d8220534eaf96  Buying.lean
+15de1a56b3826cf4c1d0cf0c60b21a4875e872ccb5d7b6983e7df53b7a95c852  Comparison.lean
+3dad393735e3cb81bc1f03e3bd4ed6c73b4aa2a0e809adbfc1777f9044cd292d  Coefficient.lean
+78061b018faa0c6050c1eede5d71a190205d9ac9c194a6b03363de468d70b3b1  CalendarLimit.lean
+356e193f46c2f238e7b8af5bd2a989e9db4dcb5ca9f609899796c7f955e52b38  Factored.lean
+2bc8db148889adc53531efdeaca781232580adf325ee10bdd9987c5750ba9df8  Components.lean
+f0ca3726bca76c63bdc078dda09bd501a7f602754bc882aad845341e37a35705  LocalBound.lean
+be8873fd79adda3ae23fb1953b95d163fa58736e787026c0aac993ca21363ec1  LocalRealise.lean
+636017d644272d2509f7d11cd537b26e7f16fb68a6277055487b0b8276f97b6e  LocalCandidate.lean
+11b0c63b69aee73a327d76342ab73a2b1ec35ff71e98dbbce449d6ee685189ff  LocalComparison.lean
+777791c78ca205be42f1b98a6c281ec1c1da702525bec54ddc71b3ef035576ca  GatePost.lean
+48d66669eb9a973f21f79970951c49c68239d0c60be9b8d4b51f287f0d43b68b  VisibleCompact.lean
+f461eb3134d799334cbab1fb693630994a513455e3c16d474fae31f892bac839  PathSpace.lean
+66fde826b88330df78a89ea4e698f7fc03bb3338c7f67526deddd93598f49831  RealMinimum.lean
+a23297c1293a72cdf813a0f058bfdff25cc340e9af6cb696805c9c994ea701a8  OrdinaryMinimum.lean
+7ba1d8ec9eaae575fbc6e360128bc20805dcf9515fd29f19c1f7844e8a2bc24c  Triangle.lean
+d2e65378184135ea056121ece6239316d1c5ba9412586934550e87d8bbd73c92  LocalMinimum.lean
+0a0fbd29d1d69baac830edfb0d9f36ece02084ea9bb4ddd6b7e536f074d2b676  IndexScore.lean
+11874c0fd6cc25fb2f63e2e61593271b3382798264c8c159af32fc4c5e61b420  ScoreProduct.lean
+16701da1390b6321c8e58dcf2c24db4e40ea638acf5b0018cdc3523237c1e56d  Bundle.lean
+b9131cc2de95942bd7c85e0f936e05cbf1d069c208f05cb928c7071d1eaf0fc0  HalvesInfo.lean
+3d263b6c13d2a619526df155a6b23745cc4f476a4e43c0593c4ba44eaf9326ff  HalvesMismatch.lean
+f454d126fa67fa97203507c11f02940394b951d58c7baa62083b5b86181cdccb  BundleAdd.lean
+00409d28246b662c1c45acd439adc2817007160b8edc44bc7b1a215d93d640aa  BundleMix.lean
+cd08cf957f05206c4e33772be0546fba041a05a56756d27240d08e490c35fe77  FixedPrefix.lean
+803d308a2819fff4d859ff24ea57bfd0f0a914c121f3c7528c74ea59ceb56b31  Widths.lean
+6c66c8261997cbf12c8dfedb867a54a3d228394f5635ae7a2c7f78e0d22b5a3a  PackFront.lean
+312c3d7f8ee7e624df6d303b98d8937e488f79f5fd005320be9fa3a90b7507cf  PackEntropy.lean
+9e1add83bcf775d58ec7100a3f601b34d0d7d2c08a50c1ee95dfeef10ab1a207  Seal.lean
+bcc96dc8b83a7ddf2f7f54aa86f498f04ecc964fd36f5fa09657a9bd179206d6  FrontCodes.lean
+05439cc9593908ee163ca268eefcbdbf3db6a888eb302149645fca0cb8016d2d  JobCodes.lean
+3a2dca5650fd72a7d106567eae8c0a1e141a6c3251b7fad0b907fe1b4b24b930  LocalAttained.lean
+f5642cb0c0b7ddcfcf0d0e41afaae4617a1f754ceda3ffdc9b234b904bc3e52a  Transport.lean
+44d061a978cb6992e089829cfd76dbf4cac6ff5e131d65a2d97ce70669980a2f  CommonWorld.lean
+a122d8a4b85cd52a1642c5d6503e8a3ed5d34b6b2134ecf9207805601b7b9cd0  SharedCosts.lean
+37bb9257d30b85b70947b311255476ce8e56ef38a1ba22f19f4d40eb9100f049  LiveBalance.lean
+a545b7602c04e5546c6259a9d3ce97c19e285f5fed9ef79f6f0132727f750a54  PoolJoin.lean
+01ed992580427cc0f5cc35b2259362dc6374956d384745d8e1679d90cf0f7c7e  PoolSplit.lean
+1f4b88b0096eb79c428d5d3469452eb96d21cf90d243e17d59736de61ed5b255  PoolMinimum.lean
+a687251f5521fc44f7608d145336beaad52e22d8ccf8543cf8f5c2f7cade3c7c  ExactPoint.lean
+0ce8b391b59f2854c7e8656c0325b36aa79154572c700cac05eb276b8a715264  VisibleGraph.lean
+ed3f9b3cfd2f61f871f310cb835da8d7047ce3fa35f73b5a148d278f149e9d42  ComponentGraph.lean
+e49faf435f851b7bede3abe37f671feb0295d8af273a888edd84d3358b21152f  PooledPrices.lean
+3ad698ee598d62a8487edc922ca727ef5431e18f996ca5f19dae4f95bccf8d93  PricedThreshold.lean
+03c114adb08f900e41ef2ab2bf05e1113b5be5dbf440fbb95feda073a646c708  OptimalChannels.lean
+
+Axiom audit of 36 numbered-result and supporting declarations
+
+'DelayedInformation.Blocks.theorem1_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem1_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem1_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.lemma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.uniform_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.lemma5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem6_corollary7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.equal_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.arbitrary_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.select_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem8_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem8_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem8_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.theorem9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.ordinary_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.saving_is_cost_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem9_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem9_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem10_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem10_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem10_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem11_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem11_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Ledger.calendar_gap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.fractional_selection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem3_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.channelValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.channelPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.seeded_product_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.seeded_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.seeded_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem8_noisy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Other axiom reports from the module build (179)
+
+'DelayedInformation.row_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.component_criterion' does not depend on any axioms
+'DelayedInformation.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.joint_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Examples.parity_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Examples.direct_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.deterministic_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.row_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.upperEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.lower_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.refine_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.atTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.component_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.lowerEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.packing_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.packing_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.walk_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.positive_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.centred_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.allocation_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.allocation_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.log_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.joint_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.below_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.above_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.order_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.separate_le_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.low_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.high_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.near_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.near_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.depth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.linear_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.linear_iff_curves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.finite_alloc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Ledger.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Ledger.immediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Ledger.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Ledger.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Ledger.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Ledger.same_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Ledger.deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Ledger.theorem10_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.price_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Light.aggregation_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Light.separate_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.lower_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.upper_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.last_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.last_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.joint_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.factor_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.translation_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Clocks.win_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Clocks.finite_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Clocks.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Clocks.unique_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Clocks.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.both_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.simulated_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.excess_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.discarded_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.relevance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.fix_decoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.local_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.simultaneous_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.repeat_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.repeat_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.code_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.two_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.G_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.at_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.position_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.entropy_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.G_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.blind_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.hidden_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.noisy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.seed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Stein.Steps.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Stein.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Stein.exp_taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Stein.m_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Stein.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Stein.gaussianJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Stein.Steps.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Stein.Steps.choose_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Stein.exp_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.central_iid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Central.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Central.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.one_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.even_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.product_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.array_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.separate_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.joint_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.bit_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.refinement_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.width_cond_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.pair_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.hash_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.with_seed_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.live_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.residual_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.live_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.after_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.rem_deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.repeat_remSpread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.visible_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.nest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.lift_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.iid_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.path_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.reset_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Codes.realise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.product_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.calendar_realise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem1_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Clock.live_fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Clock.paid_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Clock.reset_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Clock.valid_stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Clock.projected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.channels_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.sample_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.block_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.extract_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Clock.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Clock.split_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.lower_from_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem1_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.bill_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.finiteError_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.component_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem10_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.local_realise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.local_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.local_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.price_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.extend_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.channels_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Clock.paths_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Clock.plans_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.theorem1_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.compact_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.localPlans_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.select_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.rem_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.bundle_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.component_bundled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.fixed_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Widths.packed_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.finish_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.from_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.job_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.local_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.same_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.common_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.Clock.pool_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.exact_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.visible_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedInformation.Blocks.component_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
