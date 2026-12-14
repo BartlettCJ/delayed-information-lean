@@ -27,7 +27,7 @@ import Calendar
 # Statements and axioms of the numbered results
 
 Run `lake env lean Check.lean` after `lake build`. For each declaration that proves a numbered result of
-*Delayed Information and the Cost of Clearing Memory* (the table in `README.md` says which result), and for the
+*Delayed Information and the Landauer Cost of Erasure* (the table in `README.md` says which result), and for the
 supporting declarations audited with them, this file prints the statement and the axioms it depends on.
 -/
 

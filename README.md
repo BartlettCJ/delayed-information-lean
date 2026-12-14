@@ -4,7 +4,7 @@
 
 This repository is the formal proof that accompanies the paper
 
-> Chris Bartlett, *Delayed Information and the Cost of Clearing Memory: Staggered Signals, Finite Storage and the Value of Joint Encoding*, working paper, version 1.025, 14 December 2026.
+> Chris Bartlett, *Delayed Information and the Landauer Cost of Erasure: Reversible Clearing, Finite Storage and the Value of Joint Encoding*, working paper, version 1.026, 14 December 2026.
 > DOI [10.5281/zenodo.25148563](https://doi.org/10.5281/zenodo.25148563).
 
 Every numbered result of the paper, eleven in all, is proved here, together with the two bounds on the leading extra cost that follow Theorem 10. The files are the `lean/` folder of the archive on the paper's Zenodo record. This README is the
