@@ -16,6 +16,7 @@ import DelayedInformation
 import Attainment
 import Operational
 import OperationalInterval
+import Linear
 import Exterior
 import SharedCosts
 import PricedThreshold
@@ -73,6 +74,8 @@ supporting declarations audited with them, this file prints the statement and th
 #print axioms DelayedInformation.Blocks.saving_is_cost_gap
 #check @DelayedInformation.Blocks.theorem9_coefficient
 #print axioms DelayedInformation.Blocks.theorem9_coefficient
+#check @DelayedInformation.Blocks.linear_iff_curves
+#print axioms DelayedInformation.Blocks.linear_iff_curves
 #check @DelayedInformation.Blocks.theorem9_exterior
 #print axioms DelayedInformation.Blocks.theorem9_exterior
 #check @DelayedInformation.Blocks.theorem10_costs
